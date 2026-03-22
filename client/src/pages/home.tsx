@@ -2,7 +2,7 @@ import { useState } from "react";
 import CaseInput from "@/components/CaseInput";
 import NarrativeOutput from "@/components/NarrativeOutput";
 import { PerplexityAttribution } from "@/components/PerplexityAttribution";
-import { apiRequest } from "@/lib/queryClient";
+import { generateNarrative } from "@/lib/narrative-engine";
 import type { CaseInput as CaseInputType, NarrativeOutput as NarrativeOutputType } from "@shared/schema";
 
 interface RecentCase {
@@ -22,8 +22,7 @@ export default function Home() {
     setIsLoading(true);
     setError(null);
     try {
-      const res = await apiRequest("POST", "/api/generate", input);
-      const data: NarrativeOutputType = await res.json();
+      const data: NarrativeOutputType = generateNarrative(input);
       setResult(data);
       setRecentCases((prev) => [
         { id: Date.now(), input, output: data, timestamp: Date.now() },
